@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,9 @@ std::vector<std::string> g_shader_store_seeding;
 
 class Bf4App final : public rex::app::TitleApp {
  public:
-  Bf4App() : TitleApp("bf4", kPPCImageConfig) { bf4::PreferSynchronousShaderCompilation(); }
+  Bf4App() : TitleApp("bf4", kPPCImageConfig) {
+    bf4::ConfigureShaders(background_shaders::Enabled(bf4::kBackgroundByDefault));
+  }
 
  protected:
   rex::Result<void> OnTitleLaunch(rex::kernel::TitleRuntime& title) override {
